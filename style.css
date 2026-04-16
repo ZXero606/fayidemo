@@ -1,0 +1,211 @@
+/* 整体页面使用纯白背景，满足企业展示和移动端浏览需求 */
+:root {
+  --page-bg: #ffffff;
+  --panel-border: #dfe6ef;
+  --panel-shadow: 0 10px 30px rgba(14, 40, 90, 0.08);
+  --text-main: #0f2343;
+  --text-sub: #5b6b85;
+  --brand-blue: #1c5cff;
+  --brand-dark: #112854;
+  --slider-track: #dbe4f3;
+  --slider-fill: #1c5cff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部固定 Header，风格尽量简洁稳重 */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  background: #ffffff;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.brand-wrap {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.company-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-label {
+  margin: 0 0 2px;
+  font-size: 12px;
+  color: var(--text-sub);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.company-name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* 中间展示区为 Canvas 留出完整可视空间 */
+.page-main {
+  flex: 1;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 86px)
+    16px
+    calc(env(safe-area-inset-bottom, 0px) + 180px);
+}
+
+.viewer-section {
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+.canvas-shell {
+  width: 100%;
+  min-height: calc(100vh - 300px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #eef2f8;
+  border-radius: 24px;
+  box-shadow: var(--panel-shadow);
+  overflow: hidden;
+}
+
+#frameCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  touch-action: manipulation;
+}
+
+/* 底部控制区固定，方便手机拖动滑条 */
+.control-panel {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid #edf1f7;
+  backdrop-filter: blur(10px);
+}
+
+.control-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 -10px 30px rgba(14, 40, 90, 0.04);
+  pointer-events: none;
+}
+
+.frame-text,
+.slider-wrap {
+  width: min(100%, 960px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.frame-text {
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding-top: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-main);
+  min-height: 58px;
+}
+
+.slider-wrap {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+}
+
+.slider-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.frame-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(to right, var(--slider-fill) 0%, var(--slider-fill) var(--progress, 0%), var(--slider-track) var(--progress, 0%), var(--slider-track) 100%);
+  border-radius: 999px;
+  outline: none;
+  touch-action: pan-x;
+}
+
+.frame-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--brand-blue);
+  box-shadow: 0 3px 10px rgba(28, 92, 255, 0.18);
+}
+
+.frame-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid var(--brand-blue);
+  box-shadow: 0 3px 10px rgba(28, 92, 255, 0.18);
+}
+
+.frame-slider::-moz-range-track {
+  height: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--slider-track);
+}
+
+@media (max-width: 640px) {
+  .company-name {
+    font-size: 16px;
+  }
+
+  .canvas-shell {
+    min-height: calc(100vh - 320px);
+    border-radius: 18px;
+  }
+
+  .frame-text {
+    font-size: 14px;
+    min-height: 62px;
+  }
+}

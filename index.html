@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>H5 逐帧图片滑动演示</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- 顶部品牌区域：logo 和公司名都会由 main.js 自动写入 -->
+    <header class="site-header">
+      <div class="brand-wrap">
+        <img id="companyLogo" class="company-logo" src="" alt="公司 Logo" />
+        <div class="brand-text">
+          <h1 id="companyName" class="company-name"></h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- 中间内容区：主要负责显示 Canvas -->
+    <main class="page-main">
+      <section class="viewer-section">
+        <div class="canvas-shell">
+          <canvas id="frameCanvas" aria-label="逐帧图片展示区域"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部控制区：上方是注释，下方是滑动条 -->
+    <footer class="control-panel">
+      <p id="frameText" class="frame-text">正在准备图片...</p>
+
+      <div class="slider-wrap">
+        <span id="frameIndexLabel" class="slider-label">01 / 20</span>
+        <input id="frameSlider" class="frame-slider" type="range" min="0" max="0" step="1" value="0" />
+      </div>
+    </footer>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
